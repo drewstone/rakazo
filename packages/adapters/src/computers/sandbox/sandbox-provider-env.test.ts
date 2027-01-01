@@ -74,6 +74,15 @@ describe("resolveSandboxProvider", () => {
     });
   });
 
+  it("keeps Tangle when its API key is set", () => {
+    expect(resolveSandboxProvider({ SANDBOX_PROVIDER: "tangle" })).toBe("none");
+    const env = { SANDBOX_PROVIDER: "tangle", TANGLE_API_KEY: "test-tangle-key" };
+    expect(resolveSandboxProvider(env)).toBe("tangle");
+    expect(sandboxProviderOptionsFromEnv(env)).toMatchObject({
+      tangleApiKey: "test-tangle-key",
+    });
+  });
+
   it("keeps instabox when its API key is set", () => {
     expect(resolveSandboxProvider({ SANDBOX_PROVIDER: "instabox" })).toBe("none");
     const env = { SANDBOX_PROVIDER: "instabox", INSTABOX_API_KEY: "test-instabox-key" };
