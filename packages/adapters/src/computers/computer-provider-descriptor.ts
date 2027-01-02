@@ -72,6 +72,8 @@ export interface SandboxProviderOptions {
   boxdApiKey?: string;
   boxdOrg?: string;
   instaboxApiKey?: string;
+  tangleApiKey?: string;
+  tangleSandboxBaseUrl?: string;
   digitaloceanToken?: string;
   kubernetesNamespace?: string;
   kubernetesRuntimeClassName?: string;

@@ -71,6 +71,7 @@
     "@rakazo/logging": "workspace:*",
     "@rakazo/page-kit": "workspace:*",
     "@stripe/link-sdk": "3.3.1",
+    "@tangle-network/sandbox": "1.0.1140",
     "chat": "4.49.0",
     "chat-adapter-sendblue": "0.2.0",
     "disk": "1.22.0",
