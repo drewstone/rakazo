@@ -52,6 +52,7 @@ describe("Tangle computer backend", () => {
     expect(computer).toMatchObject({ kind: "tangle", fresh: true });
     const machine = emulator.computers.get(computer.id)!;
     expect(machine.metadata).toMatchObject({ botId: "bot", rakazo: "computer" });
+    expect(emulator.requests[0]).toBe("create 4/8192");
     expect(machine.published).toEqual(new Set([6100]));
     expect(emulator.commands[0]).toBe(TANGLE_LINK_HOME);
     const screen = await provider.connectScreen(computer, { view: "stream" }, ctx);

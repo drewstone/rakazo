@@ -866,15 +866,25 @@ the disk. The next start calls `resume`. Destroy deletes the sandbox.
 Set `SANDBOX_PROVIDER=tangle` and `TANGLE_API_KEY` on the API and worker. Optional
 `TANGLE_SANDBOX_BASE_URL` defaults to `https://sandbox.tangle.tools`.
 
-Documented gaps, left as TODOs in the adapter:
+Offline conformance covers provision, commands, files, workspace export, observe,
+act, and a screen URL from the in-memory stand-in. The adapter declares the shared
+remote Linux desktop capabilities: graphical screen, terminal, takeover, persistent
+home, and multi-screen. It does not declare sized usage, because the adapter never
+reads a machine size back and Tangle documents no resize call.
 
-- Live desktop install, preview WebSocket behaviour and rootless privilege on
-  `sandbox.tangle.tools` were not run against a real key in this change.
-- Tangle's `computer_use` desktop is a separate MCP screen. Rakazo uses its own Linux
-  desktop runtime instead, and does not call Tangle coding-agent prompt or fleet APIs.
-- `box.exec` is documented with a 10 minute ceiling. Longer commands use `process.spawn`.
-- File reads use `fs.download` to a temporary local file because the TypeScript SDK has
-  no documented in-memory binary read.
+These points are still unverified on a live `sandbox.tangle.tools` account:
+
+- `privilege: "rootless"` is enabled, and the stock image can install the shared
+  Linux desktop tools and Chrome.
+- `network.exposePort(6100)` carries the desktop gateway WebSocket. Preview-link
+  docs say WebSocket connections can drop.
+- Tangle's `computer_use` desktop is a separate MCP screen. Rakazo uses its own
+  Linux desktop runtime instead, and does not call Tangle coding-agent prompt or
+  fleet APIs.
+- `box.exec` is documented with a 10 minute ceiling. Longer commands use
+  `process.spawn`.
+- File reads use `fs.download` to a temporary local file because the TypeScript
+  SDK has no documented in-memory binary read.
 
 ### DigitalOcean computers
 

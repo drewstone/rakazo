@@ -4,7 +4,6 @@ import { REMOTE_LINUX_COMPUTER_CAPABILITIES } from "../../../computers/computer-
 export const tangleComputer: ComputerProviderDefinition = {
   capabilities: {
     ...REMOTE_LINUX_COMPUTER_CAPABILITIES,
-    sizedUsage: true,
   },
   env: {
     tangleApiKey: { name: "TANGLE_API_KEY", required: true },
